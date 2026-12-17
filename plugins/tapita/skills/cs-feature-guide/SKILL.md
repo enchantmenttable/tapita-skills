@@ -10,7 +10,7 @@ Output: one Google Doc per feature, written for the CS team, plus a short checkl
 
 ## 0. Preflight (before anything else, one batch)
 
-Check these and report every missing one in one message, with the fix from this repo's README (Setup section). Don't start the guide until the code clones and Google connectors work; screenshots can be skipped.
+Check these and report every missing one in one message, with its fix from this list. Missing access (GitHub repos, Google account, Shopify store) is the writer's to request from the team. Don't start the guide until the code clones and Google connectors work; screenshots can be skipped.
 - Code clones: `~/code/tapita/alitonia-express`, `~/code/tapita/blog-builder`, `~/code/tapita/gmad`. If a folder is missing, `git clone https://github.com/TapitaCommerce/<repo>.git ~/code/tapita/<repo>`. A 404 or auth error = the writer lacks read access to that repo.
 - Google Drive and Google Docs connector tools are available.
 - `python3 -c "import docx, PIL"` succeeds. If not: `python3 -m pip install --user python-docx pillow`.
