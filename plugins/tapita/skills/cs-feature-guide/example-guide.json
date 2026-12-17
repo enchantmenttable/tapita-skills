@@ -1,0 +1,65 @@
+{
+ "title": "Merchant shipping policy",
+ "meta": "SEO & Speed · All plans, including Free · Live since Dec 14, 2026",
+ "intro": "Merchants can now tell Google how their store ships (where to, how much, how fast) once for the whole store. The app copies this from Shopify's shipping settings, so most merchants can set it up in one click.",
+ "sections": [
+  {"h": "Why we built it", "blocks": [
+   {"p": "Google can show shipping cost and delivery time next to a product in search results. It only does this when the store's structured data includes shipping details. Stores without them get Search Console warnings such as **Missing field \"shippingDetails\"**."},
+   {"p": "Until now, merchants had to add shipping details product by product in Product schema. This feature sets them once for the whole store."}
+  ]},
+  {"h": "Who can use it", "blocks": [
+   {"bullets": [
+    "All SEO & Speed plans, including Free.",
+    "The store's Organization schema must be turned on. It needs a business name and a logo."
+   ]}
+  ]},
+  {"h": "Set it up", "blocks": [
+   {"p": "Go to **SEO Booster** > **Organization**, then scroll to **Merchant Shipping Policy**. The numbers in the screenshot match the steps."},
+   {"img": "1-org-shipping-policy.jpg"},
+   {"steps": [
+    "Click **Sync from Shopify** (1). The first time, the app asks for an extra permission (see below).",
+    "To add a policy by hand, such as Express shipping, click **Add Policy** (2).",
+    "Turn on the switch (3).",
+    "Check the rules under **Shipping Conditions** (4). Each row is one destination with its rate and delivery time.",
+    "Click **Save** at the top of the page. Nothing reaches Google until the merchant saves."
+   ]},
+   {"p": "The first sync opens this popup:"},
+   {"img": "2-permission-popup.jpg"},
+   {"bullets": [
+    "(1) The app asks to read shipping settings and Markets. It can't change them.",
+    "(2) This example picture is out of date. It shows customer-data permissions, which the app doesn't ask for.",
+    "(3) **Agree and continue** opens Shopify's approval page. After approving, the merchant comes back and clicks **Sync from Shopify** again."
+   ]},
+   {"p": "Stores that haven't synced also see a banner in **SEO Booster** > **Product**:"},
+   {"img": "3-product-schema-banner.jpg"},
+   {"bullets": [
+    "(1) The banner points to the new feature. Product-level rules are only needed for products that ship differently from the rest of the store.",
+    "(2) Return policy is still set here, not in the new feature."
+   ]}
+  ]},
+  {"h": "What to watch for", "blocks": [
+   {"bullets": [
+    "If the store uses carrier-calculated rates (live rates from UPS, FedEx and similar), those rules sync without a price. The merchant must enter a rate and delivery time for each one. The app says how many rules need this.",
+    "If the store has no active shipping rates, the sync finds nothing to copy.",
+    "If Search Console shows **Missing field \"hasMerchantReturnPolicy\"**, this feature won't fix it. That's the return policy, set in **Product** > **Product return**.",
+    "**Advanced Policy Settings** never sync from Shopify. They keep whatever the merchant entered."
+   ]}
+  ]},
+  {"h": "Common questions", "blocks": [
+   {"qa": [
+    ["\"Why does the app want new permissions?\"", "We only read your shipping zones and rates so we can copy them for you. We can't change them. If you'd rather not grant access, click **Add Policy** and enter your shipping details by hand."],
+    ["\"I set it up, but Google hasn't changed.\"", "Check that the switch is on and that you clicked **Save**. Google then needs to recrawl your pages, which can take a few days to a few weeks. You can test a page now with Google's Rich Results Test."],
+    ["\"Some of my rates didn't import.\"", "Rates that a carrier calculates at checkout can't be copied. Open each of those rules and enter an approximate rate and delivery time."],
+    ["\"Is this a paid feature?\"", "No. It's included in every plan."]
+   ]}
+  ]},
+  {"h": "When to escalate", "blocks": [
+   {"p": "Send these to Dom (PO) with the store domain and a screenshot:"},
+   {"bullets": [
+    "The sync fails with an error message not listed above.",
+    "The merchant approved the permission, but the popup keeps coming back.",
+    "Search Console still shows shipping warnings two weeks after the policy was saved. Include one product URL."
+   ]}
+  ]}
+ ]
+}

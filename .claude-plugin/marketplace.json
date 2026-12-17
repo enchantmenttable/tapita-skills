@@ -1,0 +1,11 @@
+{
+  "name": "tapita-skills",
+  "owner": {"name": "Tapita PM"},
+  "plugins": [
+    {
+      "name": "tapita",
+      "source": "./plugins/tapita",
+      "description": "Tapita team skills: CS feature guides for the SEO apps."
+    }
+  ]
+}

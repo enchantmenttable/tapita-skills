@@ -1,0 +1,97 @@
+---
+name: cs-feature-guide
+description: Write an internal CS guide for a newly released feature in one of Tapita's SEO apps (SEO & Speed, AI Blog, Google Feed). Interviews the writer for the "why", reads the released code for facts, optionally takes annotated screenshots on the test store, and publishes a pageless Google Doc. Use when the user asks for a CS guide, internal guide, feature guide, or enablement doc for a feature.
+argument-hint: "[seo | blog | feed | feature name]"
+---
+
+# CS feature guide
+
+Output: one Google Doc per feature, written for the CS team, plus a short checklist in chat for the writer. The doc holds only what CS needs. Everything about how you checked it goes in the chat checklist, never in the doc.
+
+## 0. Preflight (before anything else, one batch)
+
+Check these and report every missing one in one message, with the fix from this repo's README (Setup section). Don't start the guide until the code clones and Google connectors work; screenshots can be skipped.
+- Code clones: `~/code/tapita/alitonia-express`, `~/code/tapita/blog-builder`, `~/code/tapita/gmad`. If a folder is missing, `git clone https://github.com/TapitaCommerce/<repo>.git ~/code/tapita/<repo>`. A 404 or auth error = the writer lacks read access to that repo.
+- Google Drive and Google Docs connector tools are available.
+- `python3 -c "import docx, PIL"` succeeds. If not: `python3 -m pip install --user python-docx pillow`.
+- Claude in Chrome tools are available (only needed for screenshots).
+
+## 1. Pick the feature and confirm it's released
+
+- Code clones are in `~/code/tapita/` (see Preflight): `alitonia-express` = SEO & Speed, `blog-builder` = AI Blog, `gmad` = Google Feed. Read-only: `git fetch` first; read with `git show origin/main:<path>` and `git log origin/main`. Never `git checkout`, commit or push.
+- Released = on `origin/main`. Check with `git branch -r --contains <commit>`. If it's only on `develop` or `staging-*`, tell the writer it isn't released and stop unless they say go on.
+- Read the input:
+  - **A feature in plain words** → go to the check above.
+  - **Just an app** (`seo`/`speed` = SEO & Speed, `blog`/`ai blog`/`geo` = AI Blog, `feed`/`gmc`/`ads` = Google Feed) → list recent releases on main for that app only.
+  - **Empty, vague, or not about a feature** → don't guess and don't comment on the text: list recent releases across all three apps.
+- How to list: group the last ~3 weeks of commits on `origin/main` into features (skip fixes, logs, chores), and offer the 4 newest as a picker (AskUserQuestion), each in plain language ("Dec 14: shipping policy sync"). If the app has no release in that window, say so with the date of its last commit on main.
+
+## 2. Interview the writer for the "why"
+
+Ask these three, one line each is enough:
+1. What merchant problem does this solve?
+2. Who has that problem?
+3. Any evidence (cases, requests from Max/the team, competitors)?
+
+If the writer doesn't know, find the team's own stated reason, in this order: the app's What's new / release popup copy in the code, the PR or commit description, and, if you're inside the PM's Tapita vault, a backlog item in `* docs/backlog items/` or case data there. Write it in the doc as a plain statement. Put "why is unconfirmed, ask <code author or Max>" in the chat checklist, not in the doc.
+
+## 3. Read the code for CS facts
+
+Look for, and record with file paths in your notes (not in the doc):
+- Where it lives in the app (page names, menu path) and the exact UI labels.
+- Plan gating: search the page and route setup for plan/premium/lock checks. "No lock found" plus "visible on a Free store" = all plans.
+- Costs: AI credit tables (e.g. `AI_USAGE` in AI Blog's `generateAIContent/index.js`). Commit messages can be wrong about "free": trust the table on main.
+- New Shopify permissions/scopes and their popup copy.
+- Every user-facing error and warning message (exact text).
+- Limits: what isn't synced/imported, size caps, conditions for it to take effect (switches, Save).
+
+## 4. Screenshots (ask: include them? default yes)
+
+- Chrome: Claude in Chrome extension, the writer's work browser (if more than one is connected, ask which), your own new tab. One `tabs_context_mcp`, then batch actions with `browser_batch`.
+- Store: **domtest1**, the **live** apps (released code): SEO & Speed = `admin.shopify.com/store/domtest1/apps/google-seo-schema-meta-data/...`, AI Blog = `.../apps/tapita-page-builder/...`. The test app (`maxtesgin2`) may redirect-loop; don't fight it.
+- Never click Save, Publish, Agree/approve permissions, or anything that changes the store. Opening a popup and pressing Cancel is fine. Some pages flag "unsaved changes" on load without input; leaving with `force: true` is fine only when you typed nothing.
+- AI Blog: don't open posts the app says weren't created in Tapita (they can go blank). If no safe post exists, skip the editor shot and list it in the checklist.
+- Before each screenshot, hover the mouse at the bottom-right corner. Save with `save_to_disk`.
+- Crop out personal data (emails, names in forms) and the Shopify sidebar. Annotate with `python3 <this skill's folder>/scripts/annotate.py` (spec: crop box + mark boxes in full-screenshot pixels; numbers follow the order of the marks). Number marks in the order of the steps they illustrate. Read the annotated images back once to check them.
+- Close your tab when done.
+
+## 5. Write the guide
+
+Save work in `* projects/cs feature guides/data/<feature-slug>-<YYYY-MM-DD>/` if you're in the Tapita vault, otherwise `cs-feature-guides/<feature-slug>-<YYYY-MM-DD>/` under the current folder (raw shots, annotated shots, `spec.json`, `guide.json`). Write `guide.json` in the shape of this skill's `example-guide.json` (fields: title, meta, intro, sections with p / h2 / bullets / steps / img / qa / table / note / warning blocks; `**bold**` works inline; each steps block restarts at 1; `table` = list of rows, first row is the header).
+
+Structure (sentence-case headings, in this order). Aim for ~800 words.
+- **Title**: the feature's name as merchants see it. No "CS guide:" prefix.
+- **Meta line**: `App · Plans · Live since <date>`.
+- **Intro**: 2–3 sentences: what it is and what it does for the merchant.
+- **Why we built it**: the problem, in 1–2 short sentences or a short paragraph.
+- **Who can use it**: always present, same place. Means plans.
+  - Everyone can → one line: "**Everyone:** all plans, including Free." plus cost (credits) if any.
+  - Access differs by plan → table: rows = the app's plans, columns = the feature's parts. Plan rows per app: SEO & Speed = Free / Business / Premium; AI Blog = free app (credits bought through SEO & Speed); Google Feed = Fix Feed / Ads Doctor PRO.
+  - Conditions that aren't plans (a switch must be on, where the post was made) → a "**Requires:**" line under it.
+- **How to use it**: entry path first (one line), then one `h2` per task, named as a verb ("Restore a version"). Each task: numbered steps, one action per step, optional steps start with "Optional:". Its screenshot sits next to its steps.
+  - A limit that bites at a specific step goes right there as a `note` (good to know) or `warning` (merchant can lose work or money).
+- **What to watch for**: only limits that don't belong to one step, each as "If X, …".
+- Tables only for lookups CS scans for one answer (what a label means, what's kept vs lost, which plan gets what). Explanations stay prose; steps stay numbered lists.
+- **Common questions**: the merchant's words in quotes, then an answer CS can send as is.
+- **When to escalate**: who (Dom for SEO/Google correctness), what to attach, then the cases.
+
+Writing rules (from Google's developer style guide and Shopify Help Center):
+- Short sentences, one idea each. Active voice. Present tense.
+- Conditions before instructions: "If the store has no rates, the sync finds nothing."
+- One action per numbered step. UI labels in **bold**, exactly as on screen.
+- Plain words. Explain a term once if CS needs it (e.g. "Markets (the countries a store sells to)"). No code names, field keys or file paths.
+- Answers in Common questions speak to the merchant ("you", "we"). Everything else speaks to CS.
+- No meta talk in the doc: no "draft", "unconfirmed", "checked in code", "searched X", test-store numbers or notes to the writer.
+
+## 6. Publish
+
+1. `python3 <this skill's folder>/scripts/build_guide_docx.py <dir>/guide.json "<dir>/<Title>.docx"` (python-docx).
+2. `shasum -a 256` the file, then Google Drive `create_file` with `base64Content: "sha256:<hash>:<absolute path>"`, `contentMimeType` = docx. Drive converts it to a Google Doc with images inside. Title: `CS guide - <Title>`.
+3. Google Docs `update_doc` on the new id: `[{"updateDocumentStyle": {"documentStyle": {"documentFormat": {"documentMode": "PAGELESS"}}, "fields": "documentFormat"}}]`.
+4. The Drive connector can't replace a doc's content. To publish a fix, upload a new doc and move the old one to trash (only docs you made in this session; say so).
+
+## 7. Report in chat
+
+- The doc link.
+- Checklist for the writer: unconfirmed "why" (and who to ask), missing screenshots and why, product issues found along the way (for Dom), anything you couldn't verify.
+- Keep it short. Don't paste the guide.
