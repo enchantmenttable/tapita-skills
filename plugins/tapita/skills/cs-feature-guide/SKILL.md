@@ -1,6 +1,6 @@
 ---
 name: cs-feature-guide
-description: Write an internal CS guide for a newly released feature in one of Tapita's SEO apps (SEO & Speed, AI Blog, Google Feed). Interviews the writer for the "why", reads the released code for facts, optionally takes annotated screenshots on the test store, and publishes a pageless Google Doc. Use when the user asks for a CS guide, internal guide, feature guide, or enablement doc for a feature.
+description: Write an internal CS guide for a newly released feature in one of Tapita's apps (SEO & Speed, AI Blog, Google Feed). Interviews the writer for the "why", reads the released code for facts, optionally takes annotated screenshots on the test store, and publishes a pageless Google Doc. Use when the user asks for a CS guide, internal guide, feature guide, or enablement doc for a feature.
 argument-hint: "[seo | blog | feed | feature name]"
 ---
 
