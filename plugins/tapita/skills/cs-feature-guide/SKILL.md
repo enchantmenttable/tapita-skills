@@ -33,7 +33,7 @@ Ask these three, one line each is enough:
 2. Who has that problem?
 3. Any evidence (cases, requests from Max/the team, competitors)?
 
-If the writer doesn't know, find the team's own stated reason, in this order: the app's What's new / release popup copy in the code, the PR or commit description, and, if you're inside the PM's Tapita vault, a backlog item in `* docs/backlog items/` or case data there. Write it in the doc as a plain statement. Put "why is unconfirmed, ask <code author or Max>" in the chat checklist, not in the doc.
+If the writer doesn't know, find the team's own stated reason, in this order: the app's What's new / release popup copy in the code, then the PR or commit description. Write it in the doc as a plain statement. Put "why is unconfirmed, ask <code author or Max>" in the chat checklist, not in the doc.
 
 ## 3. Read the code for CS facts
 
@@ -57,7 +57,7 @@ Look for, and record with file paths in your notes (not in the doc):
 
 ## 5. Write the guide
 
-Save work in `* projects/cs feature guides/data/<feature-slug>-<YYYY-MM-DD>/` if you're in the Tapita vault, otherwise `cs-feature-guides/<feature-slug>-<YYYY-MM-DD>/` under the current folder (raw shots, annotated shots, `spec.json`, `guide.json`). Write `guide.json` in the shape of this skill's `example-guide.json` (fields: title, meta, intro, sections with p / h2 / bullets / steps / img / qa / table / note / warning blocks; `**bold**` works inline; each steps block restarts at 1; `table` = list of rows, first row is the header).
+Save work in `cs-feature-guides/<feature-slug>-<YYYY-MM-DD>/` under the current folder (raw shots, annotated shots, `spec.json`, `guide.json`). Write `guide.json` in the shape of this skill's `example-guide.json` (fields: title, meta, intro, sections with p / h2 / bullets / steps / img / qa / table / note / warning blocks; `**bold**` works inline; each steps block restarts at 1; `table` = list of rows, first row is the header).
 
 Structure (sentence-case headings, in this order). Aim for ~800 words.
 - **Title**: the feature's name as merchants see it. No "CS guide:" prefix.
