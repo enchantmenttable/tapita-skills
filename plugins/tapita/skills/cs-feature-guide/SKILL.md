@@ -24,7 +24,7 @@ Check these and report every missing one in one message, with its fix from this 
   - **A feature in plain words** → go to the check above.
   - **Just an app** (`seo`/`speed` = SEO & Speed, `blog`/`ai blog`/`geo` = AI Blog, `feed`/`gmc`/`ads` = Google Feed) → list recent releases on main for that app only.
   - **Empty, vague, or not about a feature** → don't guess and don't comment on the text: list recent releases across all three apps.
-- How to list: group the last ~3 weeks of commits on `origin/main` into features (skip fixes, logs, chores), and offer the 4 newest as a picker (AskUserQuestion), each in plain language ("Dec 14: shipping policy sync"). If the app has no release in that window, say so with the date of its last commit on main.
+- How to list: group the last ~3 weeks of commits on `origin/main` into features (skip fixes, logs, chores), then post the full list in chat: every feature in the window, newest first, numbered, one line each in plain language with its dates (first release, plus latest update if later: "Dec 7: Version History (updated Dec 10)"). End the turn with "Reply with a number." Don't use a picker (AskUserQuestion): it holds only 4 options and its dialog hides the chat list. If the app has no release in that window, say so with the date of its last commit on main.
 
 ## 2. Interview the writer for the "why"
 
