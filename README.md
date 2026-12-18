@@ -10,7 +10,7 @@ Skills for Claude Code, shared with the Tapita team. Today there is one:
 |---|---|---|
 | **Claude Code** with a paid Claude account | The skill runs in Claude Code (terminal, desktop app or IDE), not in the claude.ai chat | Whoever manages Claude seats |
 | **GitHub account** with read access to this repo | To install and update the skill | The PM who owns this repo |
-| Read access to **TapitaCommerce/alitonia-express**, **blog-builder**, **gmad** | The guide's facts come from the released code | The tech lead / GitHub org admin |
+| Read access to the code of the apps you write about. Tapita SEO apps: **TapitaCommerce/alitonia-express**, **blog-builder**, **gmad**. Groupify: your apps' repos | The guide's facts come from the released code | The tech lead / GitHub org admin |
 | **Google Drive** and **Google Docs** connectors turned on at claude.ai → Settings → Connectors (signed in with your work Google account) | The guide is published as a Google Doc in your Drive. Optional: without them you get Word files to drag into Drive yourself | You (self-serve) |
 | **Claude in Chrome** extension, signed in to Shopify admin with staff access to the **domtest1** store | For screenshots. Optional: without it you get a guide with no screenshots | Extension: you. Store access: the PM / PO |
 | **Python 3** with `python-docx` and `pillow` | Builds the document and annotates screenshots | Claude installs these for you |
