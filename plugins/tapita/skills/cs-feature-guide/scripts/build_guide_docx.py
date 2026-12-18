@@ -7,6 +7,7 @@ Inline **bold** is supported in all text."""
 import json, sys, os, re, copy
 from docx import Document
 from docx.shared import Inches, Pt, RGBColor
+from PIL import Image
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 
@@ -53,7 +54,8 @@ def add_callout(doc, kind, text):
     t = doc.add_table(rows=1, cols=1); t.style = "Table Grid"
     cell = t.cell(0, 0); cell.text = ""
     shade(cell, "EAF4FF" if kind == "note" else "FFF5E0")
-    add_runs(cell.paragraphs[0], ("**Note:** " if kind == "note" else "**Warning:** ") + text)
+    lab = spec.get("labels", {}).get(kind, "Note:" if kind == "note" else "Warning:")
+    add_runs(cell.paragraphs[0], f"**{lab}** " + text)
     doc.add_paragraph()
 
 spec = json.load(open(sys.argv[1])); base = os.path.dirname(os.path.abspath(sys.argv[1]))
@@ -74,7 +76,10 @@ for s in spec["sections"]:
             for t in b["steps"]:
                 p = doc.add_paragraph(style="List Number"); set_num(p, nid); add_runs(p, t)
         elif "img" in b:
-            doc.add_picture(os.path.join(base, b["img"]), width=Inches(6.2))
+            path = os.path.join(base, b["img"])
+            # zoom captures are ~1.5x screen size: show them at screen size, never stretched past the page
+            with Image.open(path) as im: w = min(6.2, im.width / 150)
+            doc.add_picture(path, width=Inches(w))
             if b.get("caption"):
                 c = doc.add_paragraph(); cr = c.add_run(b["caption"]); cr.italic = True; cr.font.color.rgb = GREY
         elif "table" in b: add_table(doc, b["table"])

@@ -10,11 +10,11 @@ Output: one Google Doc per feature, written for the CS team, plus a short checkl
 
 ## 0. Preflight (before anything else, one batch)
 
-Check these and report every missing one in one message, with its fix from this list. Missing access (GitHub repos, Google account, Shopify store) is the writer's to request from the team. Don't start the guide until the code clones and Google connectors work; screenshots can be skipped.
+Check these and report every missing one in one message, with its fix from this list. Missing access (GitHub repos, Google account, Shopify store) is the writer's to request from the team. Don't start the guide until the code clones work. Google connectors and Chrome are optional: without Google, the writer gets Word files (see Publish); without Chrome, the guide has no screenshots.
 - Code clones: `~/code/tapita/alitonia-express`, `~/code/tapita/blog-builder`, `~/code/tapita/gmad`. If a folder is missing, `git clone https://github.com/TapitaCommerce/<repo>.git ~/code/tapita/<repo>`. A 404 or auth error = the writer lacks read access to that repo.
-- Google Drive and Google Docs connector tools are available.
+- Google Drive and Google Docs connector tools are available (optional: if missing, publish falls back to Word files).
 - `python3 -c "import docx, PIL"` succeeds. If not: `python3 -m pip install --user python-docx pillow`.
-- Claude in Chrome tools are available (only needed for screenshots).
+- Claude in Chrome tools are available (only needed for screenshots; needs a paid Claude plan).
 
 ## 1. Pick the feature and confirm it's released
 
@@ -40,7 +40,7 @@ If the writer doesn't know, find the team's own stated reason, in this order: th
 Look for, and record with file paths in your notes (not in the doc):
 - Where it lives in the app (page names, menu path) and the exact UI labels.
 - Plan gating: search the page and route setup for plan/premium/lock checks. "No lock found" plus "visible on a Free store" = all plans.
-- Costs: AI credit tables (e.g. `AI_USAGE` in AI Blog's `generateAIContent/index.js`). Commit messages can be wrong about "free": trust the table on main.
+- Costs: AI credit tables (e.g. `AI_USAGE` in AI Blog's `generateAIContent/index.js`). Commit messages can be wrong about "free": trust the table on main. In the doc, state the cost of every related action ("Export and import use 0 AI credits"), never of one alone: readers assume the one not mentioned costs credits.
 - New Shopify permissions/scopes and their popup copy.
 - Every user-facing error and warning message (exact text).
 - Limits: what isn't synced/imported, size caps, conditions for it to take effect (switches, Save).
@@ -53,8 +53,9 @@ Look for, and record with file paths in your notes (not in the doc):
 - Another store: use one when the feature can't be shown on domtest1, for example a paid-plan feature (domtest1 is on Free plans) or a Google Feed feature that needs a connected Google account (domtest1 has none, so Feed shows only the setup screen). Same addresses with the store name swapped. If the writer has no access to that store or it isn't installed there, skip those shots and list them in the checklist. If it's a real merchant's store, crop out anything that identifies the merchant (store name, products, numbers). The rules below apply to every store.
 - Never click Save, Publish, Agree/approve permissions, or anything that changes the store. Opening a popup and pressing Cancel is fine. Some pages flag "unsaved changes" on load without input; leaving with `force: true` is fine only when you typed nothing.
 - AI Blog: don't open posts the app says weren't created in Tapita (they can go blank). If no safe post exists, skip the editor shot and list it in the checklist.
-- Before each screenshot, hover the mouse at the bottom-right corner. Save with `save_to_disk`.
-- Crop out personal data (emails, names in forms) and the Shopify sidebar. Annotate with `python3 <this skill's folder>/scripts/annotate.py` (spec: crop box + mark boxes in full-screenshot pixels; numbers follow the order of the marks). Number marks in the order of the steps they illustrate. Read the annotated images back once to check them.
+- Capture sharp: take a normal screenshot to find coordinates, then capture the area you need with the `zoom` action (`region` = the crop box, `save_to_disk`). Zoom comes back about 1.5x sharper, as PNG. Before each capture, hover the mouse at the bottom-right corner.
+- A step behind a file picker inside the app (an upload) can't be reached: the app's frame hides the file input from the browser tools. Describe that step in text and list the missing shot in the checklist.
+- Crop out personal data (emails, names in forms) and the Shopify sidebar. Annotate with `python3 <this skill's folder>/scripts/annotate.py` (spec per image: `region` = the zoom box, or `crop` for a full screenshot, + mark boxes, all in the screenshot's coordinate frame; `out` ends in `.png`; numbers follow the order of the marks). Number marks in the order of the steps they illustrate. Read the annotated images back once to check them.
 - Close your tab when done.
 
 ## 5. Write the guide
@@ -85,15 +86,21 @@ Writing rules (from Google's developer style guide and Shopify Help Center):
 - Answers in Common questions speak to the merchant ("you", "we"). Everything else speaks to CS.
 - No meta talk in the doc: no "draft", "unconfirmed", "checked in code", "searched X", test-store numbers or notes to the writer.
 
+Vietnamese version: after `guide.json`, write `guide.vi.json` in the same shape for the CS team, plus `"labels": {"note": "Lưu ý:", "warning": "Cảnh báo:", "img": "Xem ảnh minh hoạ ở tab English"}`. Natural Vietnamese, same facts, same order. Keep UI labels in English, bold, exactly as on screen. Keep the words the team uses as-is (merchant, store, plan, credit, app). Keep Common questions in English (CS sends those answers to merchants); translate only the section heading.
+
 ## 6. Publish
 
 1. `python3 <this skill's folder>/scripts/build_guide_docx.py <dir>/guide.json "<dir>/<Title>.docx"` (python-docx).
 2. `shasum -a 256` the file, then Google Drive `create_file` with `base64Content: "sha256:<hash>:<absolute path>"`, `contentMimeType` = docx. Drive converts it to a Google Doc with images inside. Title: `CS guide - <Title>`.
 3. Google Docs `update_doc` on the new id: `[{"updateDocumentStyle": {"documentStyle": {"documentFormat": {"documentMode": "PAGELESS"}}, "fields": "documentFormat"}}]`.
-4. The Drive connector can't replace a doc's content. To publish a fix, upload a new doc and move the old one to trash (only docs you made in this session; say so).
+4. Tabs: `update_doc` with `[{"updateDocumentTabProperties": {"tabProperties": {"tabId": "t.0", "title": "English"}, "fields": "title"}}, {"addDocumentTab": {"tabProperties": {"title": "Tiếng Việt"}}}]`. The reply gives the new tab's id.
+5. `python3 <this skill's folder>/scripts/build_tab_requests.py <dir>/guide.vi.json <new tab id> > <dir>/vi-requests.json`, then `update_doc` with that file's JSON as `requests`. Headings, bold, steps and bullets carry over; tables become bullet lists; each image becomes a line pointing to the English tab (the Docs API only inserts images from public links).
+6. The Drive connector can't replace a doc's content. To publish a fix, upload a new doc and move the old one to trash (only docs you made in this session; say so).
+
+No Google connectors: skip steps 2–6. Also build `<dir>/<Title> (Tiếng Việt).docx` from `guide.vi.json` with the same script. Give the writer both file paths and tell them: drag the files into Google Drive, open each with Google Docs, then File > Page setup > Pageless.
 
 ## 7. Report in chat
 
-- The doc link.
+- The doc link (or the two Word file paths).
 - Checklist for the writer: unconfirmed "why" (and who to ask), missing screenshots and why, product issues found along the way (for Dom), anything you couldn't verify.
 - Keep it short. Don't paste the guide.

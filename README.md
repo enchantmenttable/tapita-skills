@@ -11,7 +11,7 @@ Skills for Claude Code, shared with the Tapita team. Today there is one:
 | **Claude Code** with a paid Claude account | The skill runs in Claude Code (terminal, desktop app or IDE), not in the claude.ai chat | Whoever manages Claude seats |
 | **GitHub account** with read access to this repo | To install and update the skill | The PM who owns this repo |
 | Read access to **TapitaCommerce/alitonia-express**, **blog-builder**, **gmad** | The guide's facts come from the released code | The tech lead / GitHub org admin |
-| **Google Drive** and **Google Docs** connectors turned on at claude.ai → Settings → Connectors (signed in with your work Google account) | The guide is published as a Google Doc in your Drive | You (self-serve) |
+| **Google Drive** and **Google Docs** connectors turned on at claude.ai → Settings → Connectors (signed in with your work Google account) | The guide is published as a Google Doc in your Drive. Optional: without them you get Word files to drag into Drive yourself | You (self-serve) |
 | **Claude in Chrome** extension, signed in to Shopify admin with staff access to the **domtest1** store | For screenshots. Optional: without it you get a guide with no screenshots | Extension: you. Store access: the PM / PO |
 | **Python 3** with `python-docx` and `pillow` | Builds the document and annotates screenshots | Claude installs these for you |
 
@@ -44,7 +44,7 @@ Then:
 
 1. **Answer three questions** about why the feature exists: the merchant problem, who has it, any evidence. One line each is fine. "I don't know" is fine too; Claude looks for the team's stated reason and flags it for you.
 2. **Say yes or no to screenshots.** Claude opens its own Chrome tab on domtest1. It never clicks Save, Publish or approves anything.
-3. **Get the result:** a Google Doc named `CS guide - <feature>` in your Drive, plus a short checklist in chat of what Claude couldn't confirm and who to ask.
+3. **Get the result:** a Google Doc named `CS guide - <feature>` in your Drive, with an **English** tab and a **Tiếng Việt** tab (screenshots are in the English tab), plus a short checklist in chat of what Claude couldn't confirm and who to ask.
 
 If the feature isn't on the live app yet, Claude says so and stops unless you tell it to go on.
 
